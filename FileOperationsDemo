@@ -1,0 +1,95 @@
+import java.io.*;
+import java.util.Scanner;
+
+public class FileOperationsDemo {
+    private static final String FILE_NAME = "demoFile.txt";
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int choice;
+        do {
+            System.out.println("\n==============================");
+            System.out.println("     FILE OPERATIONS DEMO     ");
+            System.out.println("==============================");
+            System.out.println("1. Write to File");
+            System.out.println("2. Read from File");
+            System.out.println("3. Modify File");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine(); 
+
+            switch (choice) {
+                case 1:
+                    writeToFile(sc);
+                    break;
+                case 2:
+                    readFromFile();
+                    break;
+                case 3:
+                    modifyFile(sc);
+                    break;
+                case 4:
+                    System.out.println("\nProgram terminated successfully.");
+                    break;
+                default:
+                    System.out.println("Invalid choice. Please try again!");
+            }
+
+        } while (choice != 4);
+
+        sc.close();
+    }
+    private static void writeToFile(Scanner sc) {
+        System.out.println("\nEnter text to write into the file:");
+        String content = sc.nextLine();
+
+        try (FileWriter writer = new FileWriter(FILE_NAME)) {
+            writer.write(content);
+            System.out.println(" File written successfully!");
+        } catch (IOException e) {
+            System.out.println(" Error writing to file: " + e.getMessage());
+        }
+    }
+    private static void readFromFile() {
+        System.out.println("\nReading from file...");
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(FILE_NAME))) {
+            String line;
+            System.out.println("\n----- FILE CONTENT START -----");
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+            System.out.println("------ FILE CONTENT END ------");
+        } catch (FileNotFoundException e) {
+            System.out.println(" File not found! Please write to the file first.");
+        } catch (IOException e) {
+            System.out.println(" Error reading file: " + e.getMessage());
+        }
+    }
+    private static void modifyFile(Scanner sc) {
+        System.out.println("\nChoose modification type:");
+        System.out.println("1. Append to File");
+        System.out.println("2. Replace Entire Content");
+        System.out.print("Enter your choice: ");
+        int option = sc.nextInt();
+        sc.nextLine(); 
+
+        System.out.println("Enter the new text:");
+        String newText = sc.nextLine();
+
+        boolean append = (option == 1);
+
+        try (FileWriter writer = new FileWriter(FILE_NAME, append)) {
+            if (append) {
+                writer.write("\n" + newText);
+                System.out.println("Text appended successfully!");
+            } else {
+                writer.write(newText);
+                System.out.println("File content replaced successfully!");
+            }
+        } catch (IOException e) {
+            System.out.println("Error modifying file: " + e.getMessage());
+        }
+    }
+}
